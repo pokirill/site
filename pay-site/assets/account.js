@@ -29,8 +29,22 @@
   // CHECKOUT-STEPS-1: какой экран кабинета увидел человек.
   var STEP_BY_STATE = { 'state-signin': 'signin_shown', 'state-contact': 'contact_shown', 'state-plans': 'plans_shown' };
 
+  // PLANS-LEFT-186: ушёл со страницы тарифов, не нажав «Оплатить» (закрыл вкладку, вернулся в приложение).
+  // Одна отметка на визит; после нажатия оплаты уход — это переход в банк, его не пишем.
+  var plansShownAt = null, plansLeftSent = false, payTapped = false;
+  function reportPlansLeft() {
+    if (!plansShownAt || plansLeftSent || payTapped) return;
+    plansLeftSent = true;
+    Api.step('plans_left', state.selectedPlan, null, (Date.now() - plansShownAt) / 1000);
+  }
+  window.addEventListener('pagehide', reportPlansLeft);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') reportPlansLeft();
+  });
+
   function show(id) {
     if (id === 'state-signin') applySigninContext();
+    plansShownAt = id === 'state-plans' ? (plansShownAt || Date.now()) : null;
     // PAY-PLACEMENT-FLAGS-1: вариант текста — к шагу, чтобы сравнить конверсию текстов.
     if (STEP_BY_STATE[id]) Api.step(STEP_BY_STATE[id], null, resolveContext().variant);
     var sections = ['state-loading', 'state-signin', 'state-contact',
@@ -531,6 +545,7 @@
     if (!button) return;
     button.addEventListener('click', function () {
       if (!state.selectedPlan) return;
+      payTapped = true; // PLANS-LEFT-186
       Api.step('pay_tapped', state.selectedPlan); // нажатие, даже если галочки ещё нет
       if (!consent || !consent.checked) {
         var row = $('consent-row');

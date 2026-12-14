@@ -165,12 +165,14 @@
     // CHECKOUT-STEPS-1: где человек остановился на сайте. Пишет сервер, только для перехода из
     // приложения (есть контекст чекаута). Без ожидания и без ошибок для человека: отметка не
     // должна мешать оплате. Повтор безвреден, сервер пишет шаг один раз на чекаут.
-    step: function (name, plan, variant) {
+    step: function (name, plan, variant, seconds) {
       var context = read('kubysh_checkout_context');
       if (!context) return;
       var body = { checkout_context: context, step: name, plan: plan || null };
       // PAY-PLACEMENT-FLAGS-1: какой текст увидел человек. Только на показах экранов.
       if (variant) body.variant = variant;
+      // PLANS-LEFT-186: сколько секунд смотрел тарифы перед уходом.
+      if (typeof seconds === 'number') body.seconds = Math.max(0, Math.min(86400, Math.round(seconds)));
       try {
         request('/web/checkout/step', { method: 'POST', auth: false, keepalive: true, timeoutMs: 5000,
           body: body })
