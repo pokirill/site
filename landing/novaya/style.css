@@ -22,7 +22,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s}
 .stage.on canvas{opacity:1}
 
-.top{position:fixed;z-index:6;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut);transition:color .5s,transform .35s;pointer-events:none}
+.top{position:fixed;z-index:6;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) var(--gut) 18px;transition:color .5s,transform .35s;pointer-events:none}
 .top a{pointer-events:auto;text-decoration:none}
 .top nav{display:flex;gap:30px;align-items:center;font-weight:500;font-size:16px}
 .top nav a:hover{text-decoration:underline}
