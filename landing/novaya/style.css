@@ -126,3 +126,4 @@ footer a{text-decoration-color:#dcecf466}
 @media (max-width:760px) and (max-height:700px){h1{font-size:26px}h2{font-size:23px}body{font-size:15px}.say{top:66px}.say>p{margin-top:.6em}.get{margin-top:14px}.get>p{font-size:13px}.buy{margin-top:12px}.badge img{height:44px}.out span{font-size:14px}}
 @media (min-width:761px) and (max-aspect-ratio:1/1){h1{font-size:56px}h2{font-size:46px}body{font-size:21px}.say{right:9vw}.get>p{font-size:18px}.tag{font-size:16px}.tag b{font-size:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:761px) and (max-width:1120px){.tag .sum{display:none}}

@@ -292,11 +292,11 @@ export async function start(canvas, opts) {
     path(day, here); ride.position.copy(here); ride.position.y += still ? 0 : sin(clock * 0.9) * 0.06; ride.scale.setScalar(view.ride); ride.rotation.z = clamp(-speed * 0.02, -0.08, 0.08); ride.rotation.x = clamp(-speed * 0.03, -0.1, 0.1);
     ride.position.x += view.px; ride.position.y += view.py;
     // frame: сколько единиц мира видно по высоте у Кубыша; на телефоне кадр считается от ширины
-    // low: на коротких телефонах сцена отъезжает и опускается, чтобы не спорить с текстом
-    const low = small && size.w < 500 ? max(0, 780 / size.h - 1) : 0, tall = max(view.frame, view.frame * 0.60 / cam.aspect) * (1 + low * 1.5), dist = tall / (2 * Math.tan((cam.fov * PI) / 360));
+    // low: на коротких телефонах сцена отъезжает и опускается; squat: в почти квадратном окне отъезжает и уходит вправо, чтобы не спорить с текстом
+    const low = small && size.w < 500 ? max(0, 780 / size.h - 1) : 0, squat = cam.aspect > 1 ? max(1, 1.62 / cam.aspect) - 1 : 0, tall = max(view.frame, view.frame * 0.60 / cam.aspect) * (1 + low * 1.5) * (1 + squat), dist = tall / (2 * Math.tan((cam.fov * PI) / 360));
     cam.position.set(here.x + view.dx + pointer.sx * 0.5, here.y + view.h + pointer.sy * -0.25, here.z + dist);
     cam.lookAt(tmp.set(here.x + view.dx + pointer.sx * 0.12, here.y + view.look, here.z));
-    cam.setViewOffset(size.w, size.h, -view.shiftX * size.w, -(view.shiftY + low * 0.22) * size.h, size.w, size.h);
+    cam.setViewOffset(size.w, size.h, -(view.shiftX + min(squat * 0.13, 0.03)) * size.w, -(view.shiftY + low * 0.22) * size.h, size.w, size.h);
     const n = Math.round(day); if (n !== shown) { shown = n; onDay(n); }
   }
   const project = (v) => { proj.copy(v).project(cam); return { x: (proj.x * 0.5 + 0.5) * size.w, y: (-proj.y * 0.5 + 0.5) * size.h }; };
