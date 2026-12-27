@@ -3,13 +3,15 @@
 
 Собирает landing/files/tablica-dohodov-i-rashodov-kubysh.xlsx. Логика та же, что в Кубыше:
 период от получки до получки, доходы − обязательные − цели = деньги на жизнь, ÷ дни = бюджет на день.
-Запуск: python3 scripts/build_budget_template.py (нужен openpyxl).
+Запуск: python3 scripts/build_budget_template.py (нужны openpyxl и formulas).
 """
 from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
+
+from xlsx_cache import cache_values
 
 OUT = Path(__file__).resolve().parents[1] / "landing" / "files" / "tablica-dohodov-i-rashodov-kubysh.xlsx"
 LIME = PatternFill("solid", fgColor="CEF16C")
@@ -104,7 +106,7 @@ ws.cell(row, 1, "Бюджет на день").font = BOLD
 per_day = ws.cell(row, 2, f"=IF({days_ref}>0,{free_ref}/{days_ref},0)")
 per_day.number_format = RUB
 per_day.font = Font(bold=True, size=13)
-ws.cell(row, 4, "Столько можно тратить каждый день, чтобы хватило до получки").font = Font(color="666666")
+ws.cell(row, 4, "Столько оптимально тратить в день, чтобы хватило до получки").font = Font(color="666666")
 row += 2
 
 ws.cell(row, 1, "5. Факт по тратам").font = BOLD
@@ -180,4 +182,5 @@ for i, (text, font) in enumerate(lines, start=1):
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 wb.save(OUT)
+cache_values(OUT)
 print(OUT, OUT.stat().st_size)
