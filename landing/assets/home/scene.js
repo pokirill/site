@@ -1,8 +1,8 @@
 // Небо Кубыша: 15 золотых монет это 15 дней от получки до получки, впереди видны цели.
 // Кубыш едет на облаке вслед за прокруткой. Маскот это готовые картинки из приложения, посаженные в 3D с объемом.
-import * as T from "./three.module.min.js?v=20261228b";
-import POSES from "./mascot.js?v=20261228b";
-import CLOUDS from "./clouds.js?v=20261228b";
+import * as T from "./three.module.min.js?v=20261228c";
+import POSES from "./mascot.js?v=20261228c";
+import CLOUDS from "./clouds.js?v=20261228c";
 
 const DAYS = 15, STEP = 3.0;
 const { sin, cos, PI, min, max, abs, exp } = Math;

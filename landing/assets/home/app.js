@@ -12,7 +12,7 @@ const SHOTS = {
   day: { day: [3, 4], time: [1, 1.3], pose: "lean", phone: "home", wide: { frame: 6.4, h: 1.9, look: 1.35, yaw: 0.06, dx: 0.9, shiftX: 0.235, shiftY: 0.07, ride: 0.74, px: -0.55, py: -0.35 }, tall: { frame: 8.6, h: 2.0, look: 1.4, yaw: 0.05, dx: 0.35, shiftX: 0, shiftY: 0.19, ride: 0.72, px: -0.7, py: -0.4 } },
   buy: { day: [6, 7], time: [1.7, 2], pose: "bite", phone: "afford", wide: { frame: 6.4, h: 1.9, look: 1.35, yaw: 0.06, dx: 0.9, shiftX: 0.235, shiftY: 0.07, ride: 0.74, px: -0.45, py: -0.35 }, tall: { frame: 8.6, h: 2.0, look: 1.4, yaw: 0.05, dx: 0.35, shiftX: 0, shiftY: 0.21, ride: 0.72, px: -0.55, py: -0.4 } },
   goals: { day: [8.2, 8.2], time: [2.5, 3], pose: "lean", goals: true, wide: { frame: 8.2, h: 2.5, look: 1.25, yaw: 0.1, dx: 2.9, shiftX: 0.14, shiftY: 0.17, ride: 0.8, px: -0.9, py: -0.2 }, tall: { frame: 10.2, h: 2.4, look: 2.2, yaw: 0, dx: 0.4, shiftX: 0, shiftY: 0.20, ride: 0.95, px: 0.2, py: -0.4 } },
-  bank: { day: [9.6, 10.6], time: [3.3, 3.7], pose: "lean", phone: "bank", wide: { frame: 6.4, h: 1.9, look: 1.35, yaw: 0.06, dx: 0.9, shiftX: 0.235, shiftY: 0.07, ride: 0.74, px: -0.55, py: -0.35 }, tall: { frame: 8.6, h: 2.0, look: 1.4, yaw: 0.05, dx: 0.35, shiftX: 0, shiftY: 0.20, ride: 0.72, px: -0.7, py: -0.4 } },
+  bank: { day: [9.6, 10.6], time: [3.3, 3.7], pose: "lean", phone: "bank", wide: { frame: 6.4, h: 1.9, look: 1.35, yaw: 0.06, dx: 0.9, shiftX: 0.235, shiftY: 0.07, ride: 0.74, px: -0.55, py: -0.35 }, tall: { frame: 8.6, h: 2.0, look: 1.4, yaw: 0.05, dx: 0.35, shiftX: 0, shiftY: 0.24, ride: 0.72, px: -0.7, py: -0.4 } },
   calc: { day: [11.2, 11.6], time: [4, 4.4], pose: "coins34", wide: { frame: 6.4, h: 2.0, look: 1.1, yaw: -0.12, dx: 0.5, shiftX: 0.22, shiftY: 0.10, ride: 0.9, px: -0.35, py: 0 }, tall: { frame: 8.6, h: 2.3, look: 1.1, yaw: 0, dx: 0.1, shiftX: 0, shiftY: 0.27, ride: 0.86, px: 0, py: 0 } },
   end: { day: [15, 15], time: [5, 5], pose: "medal", chest: true, wide: { frame: 6.6, h: 2.1, look: 1.15, yaw: 0.06, dx: 1.75, shiftX: 0.185, shiftY: 0.09, ride: 0.9, px: -0.15, py: 0 }, tall: { frame: 8.8, h: 2.2, look: 1.6, yaw: 0, dx: 0.1, shiftX: 0, shiftY: 0.19, ride: 0.95, px: -0.1, py: -0.3 } },
 };
@@ -121,7 +121,7 @@ new ResizeObserver(() => { measure(); onScroll(); }).observe($("main"));
 async function wake() {
   try {
     await Promise.all([document.fonts.load("600 74px Unbounded", "1Кофе ₽"), document.fonts.load("500 38px Onest", "Кофе")]);
-    const { start } = await import("./scene.js?v=20261228b");
+    const { start } = await import("./scene.js?v=20261228c");
     sky = await start($("#sky"), { still, small: narrow(), onFrame: frame, onDay: showDay });
     onScroll(); sky.snap(); $(".stage").classList.add("on"); await sky.rest; onScroll(); document.documentElement.dataset.ready = "1";
   } catch (e) { console.warn("3D недоступен, остается картинка", e); document.documentElement.dataset.ready = "0"; }
