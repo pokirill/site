@@ -309,7 +309,7 @@ def test_pay_site_scripts_are_never_inline():
 def test_merged_seo_pages_redirect_to_strong_pages():
     conf = (ROOT / "nginx" / "default.conf").read_text(encoding="utf-8")
     sitemap = (LANDING / "sitemap.xml").read_text(encoding="utf-8")
-    for old, new in (("uchet-rashodov-i-dohodov", "tablica-dohodov-i-rashodov"), ("planirovanie-byudzheta", "byudzhet-na-mesyats"), ("planirovshchik-byudzheta", "byudzhet-na-mesyats"), ("kontrol-finansov", "byudzhet-na-mesyats"), ("finansovye-celi", "kak-kopit-dengi"), ("kak-nakopit-na-otpusk", "kak-kopit-dengi"), ("kak-nakopit-na-svadbu", "kak-kopit-dengi"), ("kalkulyator-finansovoy-podushki", "finansovaya-podushka"), ("kalkulyator-nakopleniy", "prilozhenie-kopilka"), ("analiz-rashodov", "kuda-uhodyat-dengi"), ("kak-ekonomit-dengi", "kuda-uhodyat-dengi"),):
+    for old, new in (("uchet-rashodov-i-dohodov", "tablica-dohodov-i-rashodov"), ("planirovanie-byudzheta", "byudzhet-na-mesyats"), ("planirovshchik-byudzheta", "byudzhet-na-mesyats"), ("kontrol-finansov", "byudzhet-na-mesyats"), ("finansovye-celi", "kak-kopit-dengi"), ("kak-nakopit-na-svadbu", "kak-kopit-dengi"), ("kalkulyator-finansovoy-podushki", "finansovaya-podushka"), ("kalkulyator-nakopleniy", "prilozhenie-kopilka"), ("analiz-rashodov", "kuda-uhodyat-dengi"), ("kak-ekonomit-dengi", "kuda-uhodyat-dengi"),):
         assert f"^/{old}/?$ {{ return 301 https://kubysh.com/{new}/; }}" in conf
         assert f"/{old}/" not in sitemap
         assert not (LANDING / old).exists()
@@ -353,3 +353,76 @@ def test_tribute_alt_payment_is_server_switched():
     assert "alt_providers" in account and "startTributePayment" in account
     api = (PAY / "assets/pay-api.js").read_text(encoding="utf-8")
     assert "/web/payments/tribute/start" in api
+
+
+JANUARY_2027 = (
+    "zarplata-v-yanvare-2027",
+    "skolko-otkladyvat-s-zarplaty",
+    "kak-nakopit-million",
+    "kak-nakopit-na-otpusk",
+    "kak-nakopit-100000-rubley",
+    "tablica-nakopleniy",
+    "treker-nakopleniy",
+    "finansovyy-plan-na-2027-god",
+)
+
+
+def test_january_2027_pages_are_linked_and_have_sane_meta():
+    sitemap = (LANDING / "sitemap.xml").read_text(encoding="utf-8")
+    llms = (LANDING / "llms.txt").read_text(encoding="utf-8")
+    linked = "".join(
+        (LANDING / p / "index.html").read_text(encoding="utf-8")
+        for p in ("lichnye-finansy", "kalkulyatory")
+    )
+    for slug in JANUARY_2027:
+        page = (LANDING / slug / "index.html").read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?)</title>", page).group(1)
+        desc = re.search(r'<meta name="description" content="(.*?)"', page).group(1)
+        assert len(title) <= 65, (slug, len(title))
+        assert 90 <= len(desc) <= 170, (slug, len(desc))
+        assert "—" not in page.split("<main", 1)[1].split("</main>", 1)[0], slug
+        assert f"https://kubysh.com/{slug}/" in sitemap, slug
+        assert f"/{slug}/" in llms, slug
+        assert f'href="/{slug}/"' in linked, slug
+
+
+def test_app_store_banner_is_on_every_seo_page():
+    for page in LANDING.glob("*/index.html"):
+        text = page.read_text(encoding="utf-8")
+        if page.parent.name not in ("privacy", "terms", "o-proekte"):
+            assert text.count('name="apple-itunes-app"') == 1, page
+            assert 'href="https://apps.apple.com/app/id6778792103"' not in text, page
+
+
+def test_every_linked_download_exists():
+    for page in LANDING.glob("*/index.html"):
+        for name in re.findall(r'href="/files/([^"]+)"', page.read_text(encoding="utf-8")):
+            assert (LANDING / "files" / name).stat().st_size > 5000, (page, name)
+
+
+def test_excel_templates_keep_calculated_values():
+    # Просмотр на iPhone и в мессенджерах показывает сохраненное значение, а не считает формулу
+    import zipfile
+
+    for path in (LANDING / "files").glob("*.xlsx"):
+        with zipfile.ZipFile(path) as book:
+            for name in book.namelist():
+                if name.startswith("xl/worksheets/sheet"):
+                    xml = book.read(name).decode("utf-8")
+                    assert not re.search(r"</f>(?:<v ?/>|<v></v>|</c>)", xml), (path.name, name)
+
+
+def test_auto_record_pages_match_the_app():
+    guide = (LANDING / "uchet-rashodov-iz-sms-i-pushey/index.html").read_text(encoding="utf-8")
+    choice = (LANDING / "avtomaticheskiy-uchet-rashodov/index.html").read_text(encoding="utf-8")
+    home = (LANDING / "index.html").read_text(encoding="utf-8")
+    for page in (guide, choice):
+        assert "—" not in page.split("<main", 1)[1].split("</main>", 1)[0].split("Подготовлено редакцией", 1)[0]
+        assert "iOS 27" in page and "Альфа-Банк" in page and "Озон Банк" in page
+    assert 'href="/uchet-rashodov-iz-sms-i-pushey/"' in choice and 'href="/uchet-rashodov-iz-sms-i-pushey/"' in home
+    # Траты записываются из СМС, поэтому обещать «доступ к СМС не нужен» и «все хранится на телефоне» нельзя
+    for page in LANDING.glob("**/index.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "СМС не нужен" not in text and "не видит СМС" not in text, page
+        assert "План и записи хранятся на телефоне, банк" not in text, page
+        assert not re.search(r"<strong>[A-Z][a-z]+ [a-z ]+</strong><span>Продолжить", text), page
