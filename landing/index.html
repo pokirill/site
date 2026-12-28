@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-27-01">  <!-- метка сборки, видно в исходнике страницы -->
+<meta name="build" content="2026-12-28-01">  <!-- метка сборки, видно в исходнике страницы -->
 <title>Кубыш — приложение, чтобы накопить деньги без стресса: подушка и цели с зарплаты</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6778792103, app-argument=https://apps.apple.com/app/id6778792103">
@@ -1350,6 +1350,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
     "Ответ «могу ли я себе это позволить»",
     "Цели и подушка безопасности с прогнозными датами",
     "Траты из Сбера, Т-Банка и Яндекс Банка подтягиваются сами",
+    "Траты из Альфа-Банка, Озон Банка и других записываются из пушей и СМС",
     "Внесение трат скриншотом из любого банка",
     "Подбор вкладов и накопительных счетов под сроки целей",
     "Распознавание на устройстве"
@@ -1429,7 +1430,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
      "name": "Можно ли подключить банк?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Да, по желанию: Сбер, Т-Банк и Яндекс Банк. Траты подтягиваются сами, без ручного ввода. Вход в банк вы делаете сами, доступ к СМС не нужен, деньги Кубыш не переводит. Если вашего банка нет в списке, траты можно вносить скриншотом, Кубыш сам разложит их по категориям."
+      "text": "Да, по желанию: Сбер, Т-Банк и Яндекс Банк. Входите вы сами на странице банка, деньги Кубыш не переводит. Альфа-Банк, Озон Банк и другие подключать не нужно: траты записываются из пушей и СМС о покупках, это настраивается один раз. Еще можно отправить скриншот, Кубыш сам разложит траты по категориям."
      }
     },
     {
@@ -1461,7 +1462,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
      "name": "Нужно ли вносить каждую трату вручную?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Нет. Подключите Сбер, Т-Банк или Яндекс Банк, и траты подтянутся сами. Из других банков их можно внести скриншотом: Кубыш сам распознает сумму и дату. Ручной ввод остается на случай, когда так быстрее."
+      "text": "Нет. Подключите Сбер, Т-Банк или Яндекс Банк, и траты подтянутся сами. Из Альфа-Банка, Озон Банка и других они записываются из пушей и СМС или со скриншота. Ручной ввод остается на случай, когда так быстрее."
      }
     },
     {
@@ -1477,7 +1478,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
      "name": "Что происходит с моими данными?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "План и записи хранятся на телефоне. Если вы подключили банк, Кубыш получает только список операций, не видит СМС и не переводит деньги, а банк можно отключить в любой момент. Скриншоты распознаются на телефоне. Подробнее в политике конфиденциальности."
+      "text": "План и записи хранятся на телефоне. На сервер в России уходят суммы, категории и даты, без названий магазинов и заметок. Если вы подключили банк, его операции хранятся там в зашифрованном виде. Кубыш их только читает: деньги не переводит, пароль от банка не хранит, а отключить банк можно в любой момент. Тексты СМС и картинки скриншотов остаются на телефоне. Если строку на скриншоте не удалось разобрать, на сервер уходит только ее текст. Подробнее в политике конфиденциальности."
      }
     }
    ]
@@ -1712,7 +1713,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
     <ol class="kb-grid kb-steps">
       <li class="kb-card"><span class="kb-num">1</span><h3>Укажите получку и обязательные платежи</h3><p>Аванс и зарплата в свои даты, аренда, кредиты, подписки.</p></li>
       <li class="kb-card"><span class="kb-num">2</span><h3>Добавьте цели</h3><p>Подушка, отпуск, телефон, машина. Кубыш посчитает сумму в месяц и дату для каждой.</p></li>
-      <li class="kb-card"><span class="kb-num">3</span><h3>Подключите банк</h3><p>Траты из Сбера, Т-Банка и Яндекс Банка подтянутся сами. Другой банк? Отправьте скриншот, Кубыш разложит его по категориям.</p></li>
+      <li class="kb-card"><span class="kb-num">3</span><h3>Подключите банк</h3><p>Траты из Сбера, Т-Банка и Яндекс Банка подтянутся сами. Из Альфы, Озона и других они запишутся из пушей и СМС или со скриншота.</p></li>
     </ol>
   </div>
 </section>
@@ -1816,7 +1817,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
       <div class="slide-inner">
         <div class="slide-text">
           <h2>Траты подтягиваются<br>сами</h2>
-          <p><span>Подключите Сбер, Т-Банк или Яндекс Банк, и траты придут без ручного ввода, а бюджет на день пересчитается сам</span><span>Другой банк? Скриншот, и Кубыш сам разложит траты по категориям</span></p>
+          <p><span>Подключите Сбер, Т-Банк или Яндекс Банк, и траты придут без ручного ввода, а бюджет на день пересчитается сам</span><span>Альфа-Банк, Озон Банк или другой? Траты запишутся из пушей и СМС или со скриншота</span></p>
         </div>
         <div class="slide-fade"></div>
         <div class="slide-phone">
@@ -1880,11 +1881,11 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
 
 <section class="kb-sec kb-dark" id="safety">
   <div class="wrap">
-    <h2>Ваши деньги остаются в банке</h2>
+    <h2>Ваши деньги остаются в&nbsp;банке</h2>
     <ul class="kb-safe">
-      <li>Банк подключается по желанию, и входите в него вы сами. Доступ к СМС не нужен</li>
+      <li>Банк подключается по желанию, и входите в него вы сами. Пароль Кубыш не читает и не хранит</li>
       <li>Кубыш только видит операции: он не переводит деньги и ничего не списывает</li>
-      <li>План и записи хранятся на телефоне, банк отключается в любой момент</li>
+      <li>Операции подключенного банка хранятся в зашифрованном виде на сервере в России. Отключить банк можно в любой момент</li>
       <li>Суммы и даты считает математическая модель, а не нейросеть. ИИ только объясняет готовый ответ и подсказывает неочевидное</li>
     </ul>
   </div>
@@ -1941,7 +1942,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
         <span>Можно ли подключить банк?</span>
         <span class="faq-icon"><span></span><span></span></span>
       </button>
-      <div class="faq-a"><p>Да, по желанию: Сбер, Т-Банк и Яндекс Банк. Траты подтягиваются сами, без ручного ввода. Вход в банк вы делаете сами, доступ к СМС не нужен, деньги Кубыш не переводит. Если вашего банка нет в списке, траты можно вносить скриншотом, Кубыш сам разложит их по категориям.</p></div>
+      <div class="faq-a"><p>Да, по желанию: Сбер, Т-Банк и Яндекс Банк. Входите вы сами на странице банка, деньги Кубыш не переводит. Альфа-Банк, Озон Банк и другие подключать не нужно: траты записываются из пушей и СМС о покупках, это <a href="/uchet-rashodov-iz-sms-i-pushey/">настраивается один раз</a>. Еще можно отправить скриншот, Кубыш сам разложит траты по категориям.</p></div>
     </div>
 <div class="faq-item" data-idx="7">
       <button class="faq-q">
@@ -1970,7 +1971,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
         <span>Нужно ли вносить каждую трату вручную?</span>
         <span class="faq-icon"><span></span><span></span></span>
       </button>
-      <div class="faq-a"><p>Нет. Подключите Сбер, Т-Банк или Яндекс Банк, и траты подтянутся сами. Из других банков их можно внести скриншотом: Кубыш сам распознает сумму и дату. Ручной ввод остается на случай, когда так быстрее.</p></div>
+      <div class="faq-a"><p>Нет. Подключите Сбер, Т-Банк или Яндекс Банк, и траты подтянутся сами. Из Альфа-Банка, Озон Банка и других они записываются из пушей и СМС или со скриншота. Ручной ввод остается на случай, когда так быстрее.</p></div>
     </div>
 <div class="faq-item" data-idx="11">
       <button class="faq-q">
@@ -1984,7 +1985,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
         <span>Что происходит с моими данными?</span>
         <span class="faq-icon"><span></span><span></span></span>
       </button>
-      <div class="faq-a"><p>План и записи хранятся на телефоне. Если вы подключили банк, Кубыш получает только список операций, не видит СМС и не переводит деньги, а банк можно отключить в любой момент. Скриншоты распознаются на телефоне. Подробнее в <a href="privacy/">политике конфиденциальности</a>.</p></div>
+      <div class="faq-a"><p>План и записи хранятся на телефоне. На сервер в России уходят суммы, категории и даты, без названий магазинов и заметок. Если вы подключили банк, его операции хранятся там в зашифрованном виде. Кубыш их только читает: деньги не переводит, пароль от банка не хранит, а отключить банк можно в любой момент. Тексты СМС и картинки скриншотов остаются на телефоне. Если строку на скриншоте не удалось разобрать, на сервер уходит только ее текст. Подробнее в <a href="privacy/">политике конфиденциальности</a>.</p></div>
     </div></div>
   </div>
 </section>
@@ -1992,7 +1993,7 @@ body[data-slide="4"] .carousel-transition{--carousel-edge:#a9dbe6;}
 <section class="kb-sec kb-dark" id="materials">
   <div class="wrap">
     <h2>Полезные материалы</h2>
-    <div class="kb-mats"><a class="kb-mat" href="finansovyy-plan-na-2027-god/"><strong>Финансовый план на 2027 год</strong><span>примеры целей и таблица по месяцам</span></a><a class="kb-mat" href="zarplata-v-yanvare-2027/"><strong>Зарплата в январе 2027</strong><span>когда выплатят и как растянуть</span></a><a class="kb-mat" href="tablica-nakopleniy/"><strong>Таблица накоплений</strong><span>52 недели, 100 дней, 365 дней: Excel и PDF</span></a><a class="kb-mat" href="treker-nakopleniy/"><strong>Трекер накоплений</strong><span>лист с клетками, чтобы распечатать</span></a><a class="kb-mat" href="kak-nakopit-bez-stressa/"><strong>Как накопить без стресса</strong><span>план с зарплаты, который не ломается от жизни</span></a><a class="kb-mat" href="byudzhet-na-mesyats/"><strong>Бюджет на месяц</strong><span>как составить план от зарплаты до зарплаты</span></a><a class="kb-mat" href="tablica-dohodov-i-rashodov/"><strong>Таблица доходов и расходов</strong><span>шаблон Excel с формулами</span></a><a class="kb-mat" href="pravilo-50-30-20/"><strong>Правило 50/30/20</strong><span>калькулятор и метод конвертов</span></a><a class="kb-mat" href="kak-raspredelit-zarplatu/"><strong>Как распределить зарплату и аванс</strong><span>чтобы хватило до получки</span></a><a class="kb-mat" href="kak-kopit-dengi/"><strong>Как накопить деньги</strong><span>план, взнос и примеры целей</span></a><a class="kb-mat" href="finansovaya-podushka/"><strong>Финансовая подушка</strong><span>сколько нужно и где хранить</span></a><a class="kb-mat" href="kuda-uhodyat-dengi/"><strong>Куда уходят деньги</strong><span>как найти главную утечку</span></a><a class="kb-mat" href="prilozhenie-kopilka/"><strong>Приложение-копилка</strong><span>цели с суммой в месяц и датой</span></a><a class="kb-mat" href="skolko-mozhno-tratit/"><strong>Сколько можно тратить в день</strong><span>формула доступной суммы</span></a><a class="kb-mat kb-mat--all" href="lichnye-finansy/"><strong>Все материалы</strong><span>гайды и калькуляторы →</span></a></div>
+    <div class="kb-mats"><a class="kb-mat" href="finansovyy-plan-na-2027-god/"><strong>Финансовый план на 2027 год</strong><span>примеры целей и таблица по месяцам</span></a><a class="kb-mat" href="zarplata-v-yanvare-2027/"><strong>Зарплата в январе 2027</strong><span>когда выплатят и как растянуть</span></a><a class="kb-mat" href="tablica-nakopleniy/"><strong>Таблица накоплений</strong><span>52 недели, 100 дней, 365 дней: Excel и PDF</span></a><a class="kb-mat" href="treker-nakopleniy/"><strong>Трекер накоплений</strong><span>лист с клетками, чтобы распечатать</span></a><a class="kb-mat" href="kak-nakopit-bez-stressa/"><strong>Как накопить без стресса</strong><span>план с зарплаты, который не ломается от жизни</span></a><a class="kb-mat" href="byudzhet-na-mesyats/"><strong>Бюджет на месяц</strong><span>как составить план от зарплаты до зарплаты</span></a><a class="kb-mat" href="tablica-dohodov-i-rashodov/"><strong>Таблица доходов и расходов</strong><span>шаблон Excel с формулами</span></a><a class="kb-mat" href="pravilo-50-30-20/"><strong>Правило 50/30/20</strong><span>калькулятор и метод конвертов</span></a><a class="kb-mat" href="kak-raspredelit-zarplatu/"><strong>Как распределить зарплату и аванс</strong><span>чтобы хватило до получки</span></a><a class="kb-mat" href="kak-kopit-dengi/"><strong>Как накопить деньги</strong><span>план, взнос и примеры целей</span></a><a class="kb-mat" href="finansovaya-podushka/"><strong>Финансовая подушка</strong><span>сколько нужно и где хранить</span></a><a class="kb-mat" href="kuda-uhodyat-dengi/"><strong>Куда уходят деньги</strong><span>как найти главную утечку</span></a><a class="kb-mat" href="prilozhenie-kopilka/"><strong>Приложение-копилка</strong><span>цели с суммой в месяц и датой</span></a><a class="kb-mat" href="skolko-mozhno-tratit/"><strong>Сколько можно тратить в день</strong><span>формула доступной суммы</span></a><a class="kb-mat" href="avtomaticheskiy-uchet-rashodov/"><strong>Автоматический учет расходов</strong><span>четыре способа для iPhone</span></a><a class="kb-mat" href="uchet-rashodov-iz-sms-i-pushey/"><strong>Траты из СМС и пушей</strong><span>настройка на iPhone по шагам</span></a><a class="kb-mat" href="kak-nakopit-na-otpusk/"><strong>Как накопить на отпуск</strong><span>сколько откладывать к лету</span></a><a class="kb-mat kb-mat--all" href="lichnye-finansy/"><strong>Все материалы</strong><span>гайды и калькуляторы →</span></a></div>
   </div>
 </section>
 
@@ -2363,7 +2364,7 @@ kickSnow();
   function n(id){var e=document.getElementById(id);return e?Number(String(e.value).replace(/[^0-9]/g,''))||0:0}
   function m(v){return Math.max(0,Math.round(v)).toLocaleString('ru-RU')+' ₽'}
   function calc(){var o=document.getElementById('t-out');if(!o)return;var free=n('t-income')-n('t-mandatory')-n('t-goals'),days=30;
-    o.textContent=free<=0?'Платежи и цели больше дохода: Кубыш поможет пересобрать план':'Можно тратить '+m(free/days)+' в день, и хватит и до зарплаты, и на цели';}
+    o.textContent=free<=0?'Платежи и цели больше дохода: Кубыш поможет пересобрать план':'Оптимально '+m(free/days)+' в день: хватит и до зарплаты, и на цели';}
   ['t-income','t-mandatory','t-goals'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',calc)});
   calc();
   var box=document.querySelector('.kb-try');

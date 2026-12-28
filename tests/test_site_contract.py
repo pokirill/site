@@ -410,3 +410,19 @@ def test_excel_templates_keep_calculated_values():
                 if name.startswith("xl/worksheets/sheet"):
                     xml = book.read(name).decode("utf-8")
                     assert not re.search(r"</f>(?:<v ?/>|<v></v>|</c>)", xml), (path.name, name)
+
+
+def test_auto_record_pages_match_the_app():
+    guide = (LANDING / "uchet-rashodov-iz-sms-i-pushey/index.html").read_text(encoding="utf-8")
+    choice = (LANDING / "avtomaticheskiy-uchet-rashodov/index.html").read_text(encoding="utf-8")
+    home = (LANDING / "index.html").read_text(encoding="utf-8")
+    for page in (guide, choice):
+        assert "—" not in page.split("<main", 1)[1].split("</main>", 1)[0].split("Подготовлено редакцией", 1)[0]
+        assert "iOS 27" in page and "Альфа-Банк" in page and "Озон Банк" in page
+    assert 'href="/uchet-rashodov-iz-sms-i-pushey/"' in choice and 'href="/uchet-rashodov-iz-sms-i-pushey/"' in home
+    # Траты записываются из СМС, поэтому обещать «доступ к СМС не нужен» и «все хранится на телефоне» нельзя
+    for page in LANDING.glob("**/index.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "СМС не нужен" not in text and "не видит СМС" not in text, page
+        assert "План и записи хранятся на телефоне, банк" not in text, page
+        assert not re.search(r"<strong>[A-Z][a-z]+ [a-z ]+</strong><span>Продолжить", text), page
