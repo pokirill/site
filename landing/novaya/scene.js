@@ -267,10 +267,14 @@ export async function start(canvas, opts) {
   });
 
   /* Траты: карточки операций сами летят в телефон */
-  const spends = [["Кофе", "320 ₽"], ["Продукты", "1 480 ₽"], ["Метро", "62 ₽"], ["Аптека", "540 ₽"], ["Обед", "490 ₽"], ["Такси", "386 ₽"], ["Кино", "700 ₽"]].map(([a, b], i) => {
-    const t = canvasTexture(448, 160, (x, w, h) => { x.fillStyle = "#fffbe9"; x.fillRect(0, 0, w, h); x.fillStyle = ["#e8562a", "#4c9a2a", "#2f7fd6", "#d9486e", "#f0a50f", "#6a56c9", "#1d9a94"][i]; x.beginPath(); x.arc(72, h / 2, 34, 0, 7); x.fill(); x.fillStyle = "#0b302d"; x.textBaseline = "middle"; x.font = "500 38px Onest"; x.fillText(a, 128, 54); x.font = "600 40px Unbounded"; x.fillText(b, 128, 108); });
-    const m = new T.Mesh(G.card ||= face(1.68, 0.6, 0.16), new T.MeshBasicMaterial({ map: t, toneMapped: false, fog: false, side: T.DoubleSide })); m.visible = false; scene.add(m);
-    return { m, a: rnd() * PI * 2, h: rnd(), at: i / 7 };
+  const spends = [["Альфа-Банк", "Кофейня", "320 ₽", "#e23b2e"], ["Озон Банк", "Такси", "386 ₽", "#2f62e0"], ["СМС от банка", "Аптека", "540 ₽", "#3f9a2c"], ["Т-Банк", "Продукты", "1 480 ₽", "#e0a400"], ["Сбер", "Обед", "490 ₽", "#1f9a5a"], ["Яндекс Банк", "Кино", "700 ₽", "#d9486e"]].map(([from, a, b, color], i) => {
+    const t = canvasTexture(640, 200, (x, w, h) => {
+      x.fillStyle = "#fffdf4"; x.fillRect(0, 0, w, h); x.fillStyle = color; x.beginPath(); x.roundRect(34, 46, 108, 108, 30); x.fill(); x.textBaseline = "middle";
+      // колокольчик у пушей, облачко у СМС: рисуем сами, логотипы банков не берем
+      x.fillStyle = x.strokeStyle = "#fff"; if (from.startsWith("СМС")) { x.beginPath(); x.roundRect(62, 74, 52, 40, 15); x.fill(); x.beginPath(); x.moveTo(70, 108); x.lineTo(70, 126); x.lineTo(88, 112); x.fill(); } else { x.beginPath(); x.moveTo(62, 114); x.quadraticCurveTo(70, 106, 70, 92); x.arc(88, 92, 18, Math.PI, 0); x.quadraticCurveTo(106, 106, 114, 114); x.fill(); x.beginPath(); x.arc(88, 119, 8, 0, Math.PI); x.fill(); }
+      x.fillStyle = "#56707c"; x.font = "500 30px Onest"; x.fillText(from, 174, 66); x.fillStyle = "#0c2b3a"; x.font = "600 40px Onest"; x.fillText(a, 174, 128); x.font = "600 36px Unbounded"; x.textAlign = "right"; x.fillText(b, w - 34, 128); x.textAlign = "left"; });
+    const m = new T.Mesh(G.card ||= face(2.08, 0.65, 0.17), new T.MeshBasicMaterial({ map: t, toneMapped: false, fog: false, transparent: true, side: T.DoubleSide })); m.visible = false; scene.add(m);
+    return { m, a: rnd() * PI * 2, h: [0.62, 0.2, 0.9, 0.4, 0.75, 0.05][i], at: i / 6 };
   });
 
   /* Следующая получка: сундук из приложения на своем облаке */
@@ -321,8 +325,8 @@ export async function start(canvas, opts) {
     { const u = box.userData; if (u.on) { u.v -= 34 * dt; u.y += u.v * dt; if (u.y < 0.02) { if (u.v < -3) K.sv = -2.2; u.y = 0.02; u.v = u.v < -4 ? -u.v * 0.22 : 0; } } else { u.y = min(9, u.y + dt * 20); u.v = 0; } if (still) u.y = u.on ? 0.02 : 9; box.position.y = u.y; box.visible = u.y < 8; }
     goals.forEach((g, i) => { const k = S.goals ? g.share : 0, n = still ? k : g.k + (k - g.k) * min(1, dt * (2.2 - i * 0.35)); if (abs(n - g.k) > 0.0005) g.r.fill((g.k = n)); const u = g.g.userData, on = S.goals || (day < 0.6 && !S.split) ? 1 : 0; u.s = still ? on : (u.s ?? 1) + (on - (u.s ?? 1)) * min(1, dt * 5); g.g.scale.setScalar(max(0.001, u.s)); g.g.position.y = u.y - (small && !S.goals ? [2.5, 3.4, 2.5][i] : 0) + (still ? 0 : sin(clock * 0.8 + i * 2) * 0.05); g.g.visible = u.s > 0.02; });
     { const p = phones.bank, up = p ? p.up : 0; spends.forEach((s, i) => { s.m.visible = up > 0.25; if (!s.m.visible) return; const f = still ? 0.12 + s.at * 0.5 : (clock * 0.13 + s.at) % 1, k = smooth(clamp((f - 0.25) / 0.62)), side = i % 2 ? 1 : -1;
-      const x0 = p.o.position.x + (small ? (side > 0 ? 0.55 : -1.75) : side * 2.5) + sin(clock * 0.7 + i) * 0.12, y0 = here.y + (small ? 2.9 : 0.6) + s.h * (small ? 1.5 : 3.0) + (1 - f) * 0.9, z0 = here.z - 0.1 + (i % 3) * 0.25;
-      s.m.position.set(lerp(x0, p.o.position.x, k), lerp(y0, p.o.position.y + 0.3, k), lerp(z0, p.o.position.z + 0.12, k)); s.m.scale.setScalar(min(smooth(clamp(f / 0.12)), 1 - 0.92 * smooth(clamp((k - 0.35) / 0.65))) * (small ? 0.62 : 0.86)); s.m.rotation.set(0, -side * 0.3 * (1 - k), side * 0.10 * sin(clock + i)); }); }
+      const x0 = p.o.position.x + (small ? (side > 0 ? -1.35 : -1.75) : (side > 0 ? -1.75 : -2.75)) + sin(clock * 0.7 + i) * 0.10, y0 = here.y + (small ? 1.75 : 0.6) + s.h * (small ? 0.8 : 3.0) + (1 - f) * (small ? 0.3 : 0.9), z0 = here.z - 0.1 + (i % 3) * 0.25;
+      s.m.position.set(lerp(x0, p.o.position.x, k), lerp(y0, p.o.position.y + 0.3, k), lerp(z0, p.o.position.z + 0.12, k)); s.m.scale.setScalar(min(smooth(clamp(f / 0.12)), 1 - 0.6 * k) * (small ? 0.62 : 0.84)); s.m.material.opacity = 1 - smooth(clamp((k - 0.5) / 0.35)); s.m.rotation.set(0, -side * 0.3 * (1 - k), side * 0.10 * sin(clock + i)); }); }
     { const u = isle.userData, on = S.chest ? 1 : 0; u.s = still ? on : (u.s ?? 0) + (on - (u.s ?? 0)) * min(1, dt * 4); isle.scale.setScalar(max(0.001, u.s)); isle.visible = u.s > 0.02;
       if (chest.openM && chest.closedM) { const was = chest.open; chest.open = clamp(chest.open + (S.chest ? dt : -9 * dt)); const o = still ? S.chest : chest.open > 0.9; if (o && was <= 0.9) chest.v = 3.4; chest.v += (-chest.sq * 150 - chest.v * 10) * dt; chest.sq += chest.v * dt; chest.openM.visible = o; chest.closedM.visible = !o; const q = still ? 0 : chest.sq - (o ? 0 : 0.10 * smooth(clamp((chest.open - 0.55) / 0.35))); [chest.openM, chest.closedM].forEach((m) => { m.scale.set(1 - q * 0.5, 1 + q, 1); m.rotation.y = pointer.sx * 0.16; m.material.color.copy(tint.set("#ffffff")).lerp(now[6], 0.35); }); } }
   }
