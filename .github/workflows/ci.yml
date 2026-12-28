@@ -44,3 +44,11 @@ jobs:
           test "$(code pay.kubysh.com /pay/success/)" = 200
           test "$(code unknown.example /)" = 404
           curl -sSI -H "Host: pay.kubysh.com" http://127.0.0.1:18082/account/ | grep -qi 'cache-control: no-store'
+          head() { curl -sS -o /dev/null -D - -H "Host: kubysh.com" -H "Accept-Encoding: gzip" "http://127.0.0.1:18082$1"; }
+          head / | grep -qi 'cache-control: no-cache, must-revalidate'
+          head / | grep -qi 'x-content-type-options: nosniff'
+          head '/assets/home/three.module.min.js?v=1' | grep -qi 'content-encoding: gzip'
+          head '/assets/seo.css?v=1' | grep -qi 'cache-control: public, max-age=31536000'
+          head /assets/seo.css | grep -qi 'cache-control: no-cache'
+          head /assets/home/fonts/onest-cyr.woff2 | grep -qi 'immutable'
+          head /assets/home/img/poster.webp | grep -qi 'max-age=604800'

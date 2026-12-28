@@ -7,7 +7,7 @@ const narrow = () => innerWidth <= 760 || innerWidth / innerHeight <= 1;
 
 /* day: какой отрезок дороги проходит глава; time: время суток; pose: какой Кубыш; wide и tall: кадр для компьютера и телефона */
 const SHOTS = {
-  start: { day: [0, 0], time: [0, 0.3], pose: "lean", wide: { frame: 5.6, h: 1.7, look: 0.95, yaw: -0.05, dx: 0.35, shiftX: 0.22, shiftY: 0.10, ride: 1, px: 0, py: 0 }, tall: { frame: 7.4, h: 2.1, look: 1.0, yaw: 0, dx: 0.1, shiftX: 0, shiftY: 0.20, ride: 1, px: 0, py: 0 } },
+  start: { day: [0, 0], time: [0, 0.3], pose: "lean", wide: { frame: 5.6, h: 1.7, look: 0.95, yaw: -0.05, dx: 0.35, shiftX: 0.22, shiftY: 0.10, ride: 1, px: 0, py: 0 }, tall: { frame: 7.4, h: 2.1, look: 1.0, yaw: 0, dx: 0.1, shiftX: 0, shiftY: 0.245, ride: 1, px: 0, py: 0 } },
   split: { day: [1, 1], time: [0.5, 0.9], pose: "toss", split: true, wide: { frame: 7.6, h: 2.3, look: 0.95, yaw: 0, dx: 2.75, shiftX: 0.15, shiftY: 0.18, ride: 0.86, px: -0.35, py: 0 }, tall: { frame: 9.6, h: 2.6, look: 1.5, yaw: 0, dx: 0.1, shiftX: 0, shiftY: 0.21, ride: 0.92, px: 0, py: -0.3 } },
   day: { day: [3, 4], time: [1, 1.3], pose: "lean", phone: "home", wide: { frame: 6.4, h: 1.9, look: 1.35, yaw: 0.06, dx: 0.9, shiftX: 0.235, shiftY: 0.07, ride: 0.74, px: -0.55, py: -0.35 }, tall: { frame: 8.6, h: 2.0, look: 1.4, yaw: 0.05, dx: 0.35, shiftX: 0, shiftY: 0.19, ride: 0.72, px: -0.7, py: -0.4 } },
   buy: { day: [6, 7], time: [1.7, 2], pose: "bite", phone: "afford", wide: { frame: 6.4, h: 1.9, look: 1.35, yaw: 0.06, dx: 0.9, shiftX: 0.235, shiftY: 0.07, ride: 0.74, px: -0.45, py: -0.35 }, tall: { frame: 8.6, h: 2.0, look: 1.4, yaw: 0.05, dx: 0.35, shiftX: 0, shiftY: 0.21, ride: 0.72, px: -0.55, py: -0.4 } },
@@ -102,14 +102,14 @@ function frame(api) {
   if (!bubble.hidden) placeBubble();
 }
 
-/* Согласие на cookie и Метрика: те же правила, что на текущей главной */
+/* Согласие на cookie и Метрика: те же правила, что на страницах материалов */
 const KEY = "kubysh_cookie_consent_v2", METRIKA = 112705935, box = $("#cookie");
 const get = () => { try { return localStorage.getItem(KEY); } catch { return "no"; } };
 function metrika() { window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); }; ym.l = +new Date(); const s = document.createElement("script"); s.async = true; s.src = "https://mc.yandex.ru/metrika/tag.js"; document.head.append(s); ym(METRIKA, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true }); }
 if (/(^|\.)kubysh\.com$/.test(location.hostname)) {
   if (get() === "yes") metrika(); else if (!get()) box.hidden = false;
   box.onclick = (e) => { const v = e.target.dataset?.consent; if (!v) return; try { localStorage.setItem(KEY, v); } catch {} if (v === "yes") metrika(); box.hidden = true; };
-  document.addEventListener("click", (e) => { const a = e.target.closest?.("a[data-pos]"); if (!a || !window.ym) return; const g = a.href.includes("t.me/") ? "tg_click" : "appstore_click"; ym(METRIKA, "reachGoal", g); ym(METRIKA, "reachGoal", g + "_" + a.dataset.pos); }, true);
+  document.addEventListener("click", (e) => { const a = e.target.closest?.("a[data-pos]"); if (!a || !window.ym) return; const g = a.href.includes("t.me/") ? "tg_click" : a.href.includes("instagram.com") ? "instagram_click" : "appstore_click"; ym(METRIKA, "reachGoal", g); ym(METRIKA, "reachGoal", g + "_" + a.dataset.pos); }, true);
 }
 
 /* Запуск: сначала текст, потом сцена */
@@ -121,7 +121,7 @@ new ResizeObserver(() => { measure(); onScroll(); }).observe($("main"));
 async function wake() {
   try {
     await Promise.all([document.fonts.load("600 74px Unbounded", "1Кофе ₽"), document.fonts.load("500 38px Onest", "Кофе")]);
-    const { start } = await import("./scene.js");
+    const { start } = await import("./scene.js?v=20261228b");
     sky = await start($("#sky"), { still, small: narrow(), onFrame: frame, onDay: showDay });
     onScroll(); sky.snap(); $(".stage").classList.add("on"); await sky.rest; onScroll(); document.documentElement.dataset.ready = "1";
   } catch (e) { console.warn("3D недоступен, остается картинка", e); document.documentElement.dataset.ready = "0"; }

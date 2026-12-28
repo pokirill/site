@@ -1,8 +1,8 @@
 // Небо Кубыша: 15 золотых монет это 15 дней от получки до получки, впереди видны цели.
 // Кубыш едет на облаке вслед за прокруткой. Маскот это готовые картинки из приложения, посаженные в 3D с объемом.
-import * as T from "./three.module.min.js";
-import POSES from "./mascot.js";
-import CLOUDS from "./clouds.js";
+import * as T from "./three.module.min.js?v=20261228b";
+import POSES from "./mascot.js?v=20261228b";
+import CLOUDS from "./clouds.js?v=20261228b";
 
 const DAYS = 15, STEP = 3.0;
 const { sin, cos, PI, min, max, abs, exp } = Math;
@@ -202,7 +202,7 @@ export async function start(canvas, opts) {
 
   /* Облако-диван и Кубыш */
   const ride = new T.Group(), seat = new T.Mesh(clouds.ride, cloudMaterial(new T.Vector4(0.05, 0.12, 1.75, 0.62))); ride.add(seat); scene.add(ride);
-  const TL = new T.TextureLoader(), tex = async (n) => { const t = await TL.loadAsync(`./img/${n}.webp`); t.colorSpace = T.SRGBColorSpace; t.anisotropy = min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
+  const TL = new T.TextureLoader(), tex = async (n) => { const t = await TL.loadAsync(`/assets/home/img/${n}.webp`); t.colorSpace = T.SRGBColorSpace; t.anisotropy = min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
   const HEIGHT = { lean: 2.3, toss: 2.15, medal: 2.45, coins34: 2.85, bite: 2.35 }, poses = {}, tint = new T.Color();
   /* Картинка с объемом: сетка выгнута по силуэту, поэтому при повороте предмет не выглядит плоским */
   const relief = async (name, h) => {

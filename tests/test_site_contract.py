@@ -27,33 +27,54 @@ def test_required_files_exist():
 
 def test_main_build_marker_and_metrica():
     text = (LANDING / "index.html").read_text(encoding="utf-8")
+    app = (LANDING / "assets/home/app.js").read_text(encoding="utf-8")
     assert 'meta name="build" content="' in text
-    assert "112705935" in text
-    assert "44147844" not in text
+    assert "112705935" in app and "44147844" not in text + app
+    # Метрика включается только после согласия
+    assert 'if (get() === "yes") metrika(); else if (!get()) box.hidden = false;' in app
+    assert "mc.yandex.ru" not in text
+    for pos in ("top", "hero", "final"):
+        assert f'href="/go/appstore?from={pos}" data-pos="{pos}"' in text
 
 
-def test_main_navigation_and_carousel_controls_remain_working():
+def test_main_links_to_every_material_and_legal_page():
     text = (LANDING / "index.html").read_text(encoding="utf-8")
-    # Меню в шапке убрано 06.10.2026: навигация в блоке «Полезные материалы» и в подвале
     assert 'id="materials"' in text and 'href="lichnye-finansy/"' in text
-    for slug in ("byudzhet-na-mesyats", "tablica-dohodov-i-rashodov", "pravilo-50-30-20", "kak-kopit-dengi"):
-        assert f'href="{slug}/"' in text and (LANDING / slug / "index.html").is_file()
-    assert (LANDING / "lichnye-finansy/index.html").is_file()
-    assert 'id="prevArrow"' in text
-    assert 'id="nextArrow"' in text
-    assert "idx = (idx + delta + n) % n;" in text
-    assert "prevBtn.classList.toggle('disabled'" not in text
-    assert "nextBtn.classList.toggle('disabled'" not in text
+    materials = text.split('id="materials"', 1)[1].split("</section>", 1)[0]
+    slugs = re.findall(r'<li><a href="([a-z0-9-]+)/">', materials)
+    assert len(slugs) == len(set(slugs)) >= 18
+    for slug in slugs:
+        assert (LANDING / slug / "index.html").is_file(), slug
+    footer = text.split("<footer>", 1)[1]
+    for link in ("pay.kubysh.com/account/", "pay.kubysh.com/offer/", "pay.kubysh.com/recurrent/", '"/privacy/"', '"/terms/"', '"/o-proekte/"'):
+        assert link in footer, link
 
 
-def test_main_section_transitions_are_gradient_only():
+def test_main_text_and_layout_do_not_wait_for_3d():
     text = (LANDING / "index.html").read_text(encoding="utf-8")
-    transition_css = text.split("Один язык переходов:", 1)[1].split(
-        "Полноразмерные мокапы", 1
-    )[0]
-    assert "linear-gradient" in transition_css
-    assert "radial-gradient" not in transition_css
-    assert "--bubble-" not in transition_css
+    app = (LANDING / "assets/home/app.js").read_text(encoding="utf-8")
+    # Стили внутри страницы, сцена грузится после текста: без нее остаются картинка и весь текст
+    assert 'rel="stylesheet"' not in text
+    assert "three.module" not in text and "scene.js" not in text
+    assert 'addEventListener("load", wake, { once: true })' in app
+    assert "/assets/home/img/poster.webp" in text and "<h1>" in text
+    # Скрипты с ?v= браузер хранит год: меняете любой, поднимайте версию у всех сразу
+    scene = (LANDING / "assets/home/scene.js").read_text(encoding="utf-8")
+    versions = re.findall(r"/(?:app|scene|mascot|clouds|three\.module\.min)\.js\?v=(\w+)", text + app + scene)
+    assert len(versions) == 5 and len(set(versions)) == 1, versions
+    for path in set(re.findall(r"/assets/home/[\w./-]+", text)):
+        assert (LANDING / path.lstrip("/")).is_file(), path
+
+
+def test_main_faq_markup_matches_visible_answers():
+    import html
+
+    text = (LANDING / "index.html").read_text(encoding="utf-8")
+    clean = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\u00a0", " ").strip()
+    visible = [(clean(q), clean(a)) for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p></details>", text, re.S)]
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)[1])["@graph"]
+    faq = next(node for node in graph if node["@type"] == "FAQPage")["mainEntity"]
+    assert visible == [(q["name"], q["acceptedAnswer"]["text"]) for q in faq] and len(faq) >= 12
 
 
 def test_main_has_complete_search_and_social_metadata():
@@ -235,7 +256,9 @@ def test_nginx_routes_hosts_explicitly():
         "return 301 https://kubysh.com$request_uri;",
         "server_name kubysh.com;",
         "root /srv/www/kubysh;",
-        'Cache-Control "no-cache, must-revalidate"',
+        'default "no-cache, must-revalidate";',
+        "add_header Cache-Control $kubysh_cache always;",
+        "gzip_types text/css",
         "server_name pay.kubysh.com;",
         "root /srv/www/pay;",
         'Cache-Control "no-store, must-revalidate"',
