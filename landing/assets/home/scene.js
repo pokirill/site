@@ -1,8 +1,8 @@
 // Небо Кубыша: 15 золотых монет это 15 дней от получки до получки, впереди видны цели.
 // Кубыш едет на облаке вслед за прокруткой. Маскот это готовые картинки из приложения, посаженные в 3D с объемом.
-import * as T from "./three.module.min.js?v=20261229a";
-import POSES from "./mascot.js?v=20261229a";
-import CLOUDS from "./clouds.js?v=20261229a";
+import * as T from "./three.module.min.js?v=20261229b";
+import POSES from "./mascot.js?v=20261229b";
+import CLOUDS from "./clouds.js?v=20261229b";
 
 const DAYS = 15, STEP = 3.0;
 const { sin, cos, PI, min, max, abs, exp } = Math;
@@ -353,7 +353,7 @@ export async function start(canvas, opts) {
   resize();
   await Promise.all([loadPose("lean"), tex("k-lean-blink").then((t) => { poses.shut = t; renderer.initTexture(t); })]); poses.lean.shut = poses.shut; delete poses.shut;
   // Остальное догружается, пока человек читает первый экран
-  api.rest = Promise.all([...["toss", "medal", "coins34", "bite"].map(loadPose), ...["home", "pace-fast", "pace-calm", "afford", "bank"].map(addPhone), loadChest("open"), loadChest("closed")]);
+  api.rest = Promise.all([...["toss", "medal", "coins34", "bite"].map(loadPose), ...["home", "pace-fast", "pace-calm", "afford", "future", "bank"].map(addPhone), loadChest("open"), loadChest("closed")]);
   if (opts.waitAll || still) await api.rest;
   return api;
 }
