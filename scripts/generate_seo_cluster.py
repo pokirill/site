@@ -907,8 +907,10 @@ PAGES["tablica-dohodov-i-rashodov"]["modified"] = "2026-11-26"
 # Январь 2027: таблицы, трекеры, калькуляторы под запросы, где нужен готовый инструмент
 from seo_pages_202701 import CALC_ASSETS, LLMS_BLOCK, PAGES_202701
 from seo_pages_autorecord import AUTORECORD_PAGES, LLMS_AUTORECORD
+from seo_pages_20261229 import LLMS_COMPARE, PAGES_20261229, strengthen
 PAGES.update(PAGES_202701)
 PAGES.update(AUTORECORD_PAGES)
+PAGES.update(PAGES_20261229)
 PAGES["prilozhenie-dlya-kontrolya-rashodov"]["related"] = ["uchet-rashodov-iz-sms-i-pushey"] + PAGES["prilozhenie-dlya-kontrolya-rashodov"].get("related", [])[:3]
 for _slug in ("prilozhenie-kopilka", "tablica-dohodov-i-rashodov", "kak-nakopit-bez-stressa", "prilozhenie-dlya-kontrolya-rashodov"):
     PAGES[_slug]["modified"] = "2026-12-28"
@@ -916,6 +918,8 @@ RELEASE_NAMES = {c["slug"]: c["title"] for c in json.loads((Path(__file__).paren
 _link("kuda-polozhit-dengi-pod-procent", "Безопасность", '<p>С 1 января 2027 года для вкладов в рублях на срок больше трех лет действует отдельный лимит страхования 2 млн ₽. Для обычных вкладов и накопительных счетов лимит прежний: 1,4 млн ₽ на человека в одном банке.</p>')
 PAGES["kuda-polozhit-dengi-pod-procent"]["sources"] = PAGES["kuda-polozhit-dengi-pod-procent"].get("sources", []) + [("Российская газета: что изменится для вкладчиков в 2027 году, интервью с главой АСВ", "https://rg.ru/2026/12/22/schet-na-milliony.html")]
 PAGES["kuda-polozhit-dengi-pod-procent"]["modified"] = "2026-12-27"
+
+strengthen(PAGES)
 
 # Smart App Banner: человек с iPhone из поиска видит установку сразу, без прокрутки до кнопки
 APP_BANNER = '<meta name="apple-itunes-app" content="app-id=6778792103, app-argument=https://apps.apple.com/app/id6778792103">'
@@ -1115,7 +1119,7 @@ def llms() -> str:
 - Кубыш не является инвестиционным советником, не перемещает деньги пользователя и не выдает кредиты.
 
 ## Чем отличается от Дзен-мани и CoinKeeper
-Учетные приложения показывают, куда ушли деньги. Кубыш планирует вперед: показывает, когда человек накопит на подушку и каждую цель, и до покупки подсказывает, сколько оптимально потратить сегодня, чтобы хватило до зарплаты и на цели. Подробно: https://kubysh.com/alternativa-dzen-mani/
+Учетные приложения показывают, куда ушли деньги. Кубыш планирует вперед: показывает, когда человек накопит на подушку и каждую цель, и до покупки подсказывает, сколько оптимально потратить сегодня, чтобы хватило до зарплаты и на цели. Подробно: https://kubysh.com/alternativa-dzen-mani/ и https://kubysh.com/alternativa-coinkeeper/
 
 ## Основные страницы
 - https://kubysh.com/ — официальная страница приложения и ссылка на App Store
@@ -1127,7 +1131,7 @@ def llms() -> str:
 - https://kubysh.com/lichnye-finansy/ — все гайды и калькуляторы
 - https://kubysh.com/finansovaya-podushka/ — финансовая подушка: размер, калькулятор, где хранить
 - https://kubysh.com/kak-kopit-dengi/ — как накопить деньги с зарплаты
-- https://kubysh.com/pravilo-50-30-20/ — правило 50/30/20 и метод конвертов
+- https://kubysh.com/pravilo-50-30-20/ — правило 50/30/20: таблица по зарплатам и калькулятор
 - https://kubysh.com/kuda-uhodyat-dengi/ — куда уходят деньги
 - https://kubysh.com/ne-hvataet-deneg-do-zarplaty/ — что делать, если не хватает денег до зарплаты
 - https://kubysh.com/kak-perestat-zhit-ot-zarplaty-do-zarplaty/ — как перестать жить от зарплаты до зарплаты и тратить всю зарплату
@@ -1158,7 +1162,7 @@ CALC_HUB_JANUARY = (
 
 
 # Страницы без генератора: дата последней содержательной правки для карты сайта
-HAND_EDITED = {"skolko-mozhno-tratit": "2026-12-29", "alternativa-dzen-mani": "2026-12-29"}
+HAND_EDITED = {"skolko-mozhno-tratit": "2026-12-29"}
 
 
 def apply_january(landing: Path) -> None:
@@ -1172,7 +1176,7 @@ def apply_january(landing: Path) -> None:
         if "/go/appstore" in new and "apple-itunes-app" not in new:
             new = new.replace("<title>", APP_BANNER + "<title>", 1)
         # Одна версия скрипта калькуляторов на всех страницах: в нем новые виды расчета
-        new = new.replace("/assets/calculators.js?v=20261124", "/assets/calculators.js?v=20261227")
+        new = re.sub(r"/assets/calculators\.js\?v=\w+", "/assets/calculators.js?v=20261229", new)
         new = re.sub(r"/assets/seo\.css\?v=\w+", f"/assets/seo.css?v={SEO_ASSET_VERSION}", new)
         if path.parent.name == "kalkulyatory" and 'href="/skolko-otkladyvat-s-zarplaty/"' not in new:
             new, n = re.subn(r'(<a class="card" href="/kalkulyator-kreditnoy-nagruzki/">[\s\S]*?</a>)', lambda m: m.group(1) + CALC_HUB_JANUARY, new, count=1)
@@ -1183,12 +1187,14 @@ def apply_january(landing: Path) -> None:
     # В обоих хабах появились карточки новых страниц
     sitemap_path = landing / "sitemap.xml"
     rows = re.sub(r"(/(?:lichnye-finansy|kalkulyatory)/</loc><lastmod>)[^<]+", rf"\g<1>{HUB_MODIFIED_DATE}", sitemap_path.read_text(encoding="utf-8"))
-    for slug, date in HAND_EDITED.items():
+    # Ноябрьская партия ставит своим страницам старую дату, поэтому свежие правки возвращаем поверх
+    fresh = {slug: cfg["modified"] for slug, cfg in PAGES.items() if cfg.get("modified", "") > "2026-11-24"}
+    for slug, date in {**fresh, **HAND_EDITED}.items():
         rows = re.sub(rf"(/{slug}/</loc><lastmod>)[^<]+", rf"\g<1>{date}", rows)
     sitemap_path.write_text(rows, encoding="utf-8")
     llms_path = landing / "llms.txt"
     text = llms_path.read_text(encoding="utf-8")
-    text = text.replace("## Цитирование", LLMS_AUTORECORD.lstrip("\n") + LLMS_BLOCK + "\n## Цитирование", 1)
+    text = text.replace("## Цитирование", LLMS_AUTORECORD.lstrip("\n") + LLMS_COMPARE + LLMS_BLOCK + "\n## Цитирование", 1)
     text = re.sub(r"Последнее содержательное обновление: [\d-]+\.", f"Последнее содержательное обновление: {HUB_MODIFIED_DATE}.", text)
     llms_path.write_text(text, encoding="utf-8")
 
