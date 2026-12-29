@@ -449,3 +449,32 @@ def test_auto_record_pages_match_the_app():
         assert "СМС не нужен" not in text and "не видит СМС" not in text, page
         assert "План и записи хранятся на телефоне, банк" not in text, page
         assert not re.search(r"<strong>[A-Z][a-z]+ [a-z ]+</strong><span>Продолжить", text), page
+
+
+NEW_20261229 = ("metod-konvertov", "alternativa-coinkeeper", "alternativa-dzen-mani", "kak-nakopit-na-remont")
+STRENGTHENED = ("kak-nakopit-bez-stressa", "kak-nakopit-na-telefon", "prilozhenie-kopilka", "tablica-dohodov-i-rashodov", "pravilo-50-30-20")
+
+
+def test_december_29_pages_are_linked_and_have_sane_meta():
+    sitemap = (LANDING / "sitemap.xml").read_text(encoding="utf-8")
+    hub = (LANDING / "lichnye-finansy/index.html").read_text(encoding="utf-8")
+    for slug in NEW_20261229 + STRENGTHENED:
+        page = (LANDING / slug / "index.html").read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?)</title>", page).group(1)
+        desc = re.search(r'<meta name="description" content="(.*?)"', page).group(1)
+        assert len(title) <= 65, (slug, len(title))
+        assert 90 <= len(desc) <= 190, (slug, len(desc))
+        assert f"https://kubysh.com/{slug}/</loc><lastmod>2026-12-29" in sitemap, slug
+        assert f'href="/{slug}/"' in hub, slug
+        if slug in NEW_20261229:
+            assert "—" not in page.split("<main", 1)[1].split("</main>", 1)[0], slug
+
+
+def test_direct_banks_are_named_the_same_everywhere():
+    # 1.8.9: Озон и Альфа подключаются так же, как Сбер, Т-Банк и Яндекс Банк
+    for page in [LANDING / "index.html", *LANDING.glob("*/index.html"), LANDING / "llms.txt"]:
+        text = page.read_text(encoding="utf-8")
+        assert "Нет, ввод вручную" not in text and "Подключение к банку не требуется" not in text, page
+        for sentence in re.split(r"(?<=[.!?<>])", text):
+            if "Сбер" in sentence and "Т-Банк" in sentence and "Яндекс Банк" in sentence:
+                assert "Альфа-Банк" in sentence and "Озон Банк" in sentence, (page, sentence[:200])

@@ -11,7 +11,7 @@ import math
 import re
 
 DATE = "2026-12-27"
-CALC_ASSETS = '<link rel="stylesheet" href="/assets/calculators.css?v=20261227"><script defer src="/assets/calculators.js?v=20261227"></script>'
+CALC_ASSETS = '<link rel="stylesheet" href="/assets/calculators.css?v=20261227"><script defer src="/assets/calculators.js?v=20261229"></script>'
 TRACKER_ASSETS = '<link rel="stylesheet" href="/assets/tracker.css?v=20261227"><script defer src="/assets/tracker.js?v=20261227"></script>'
 
 
