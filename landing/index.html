@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-29-02">
+<meta name="build" content="2026-12-29-04">
 <title>Кубыш — приложение, чтобы накопить деньги без стресса: подушка и цели с зарплаты</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-itunes-app" content="app-id=6778792103, app-argument=https://apps.apple.com/app/id6778792103">
@@ -90,7 +90,8 @@ main{position:relative;z-index:2}
 .ch-start{height:150svh}.ch-end{height:135svh}
 .pin{position:sticky;top:0;height:100svh;overflow:clip}
 .say{position:absolute;left:var(--gut);top:clamp(88px,14svh,160px);width:min(47vw,740px);transition:color .5s}
-.say>p{margin-top:1.15em;max-width:32em}
+.say>p{margin-top:1.15em;max-width:32em;text-wrap:pretty}
+.say>.out{margin-top:1.7em}
 .lead{font-size:1.08em}
 .say a,.say button,.say input,.say label{pointer-events:auto}
 .get{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
@@ -118,17 +119,24 @@ main{position:relative;z-index:2}
 .ways div{display:grid;grid-template-columns:9.2em 1fr;gap:4px 20px;padding:clamp(9px,1.5svh,15px) 0;border-top:2px solid #0c2b3a24}
 .ways dt{font-weight:600}.ways dd{margin:0}
 
-.act{font:600 18px/1 Onest,sans-serif;color:#33220a;background:var(--gold);border:0;border-radius:99px;padding:20px 28px 21px;cursor:pointer;box-shadow:0 5px 0 #b97c0e;transition:transform .12s,box-shadow .12s}
+.act{flex:none;white-space:nowrap;font:600 18px/1 Onest,sans-serif;color:#33220a;background:var(--gold);border:0;border-radius:99px;padding:20px 28px 21px;cursor:pointer;box-shadow:0 5px 0 #b97c0e;transition:transform .12s,box-shadow .12s}
 .act:hover{transform:translateY(-1px);box-shadow:0 6px 0 #b97c0e}
 .act:active{transform:translateY(5px);box-shadow:0 0 0 #b97c0e}
 .act[aria-pressed=true]{background:#fff6dc}
 .buy{display:flex;align-items:center;gap:28px;margin-top:32px;flex-wrap:wrap}
 .out b{font:600 clamp(32px,3.5vw,58px)/1 Unbounded,sans-serif;letter-spacing:-.045em;display:block;font-variant-numeric:tabular-nums}
 .out span{display:block;margin-top:8px;max-width:24em}
+.out small{display:block;font-size:1em;font-weight:600;line-height:1.3;margin-bottom:6px}
+.bars{margin:26px 0 24px;max-width:540px}
+.bars p{width:var(--w);margin:0 0 8px;padding:12px 18px 13px;border-radius:14px;font-size:17px;line-height:1.2;white-space:nowrap;color:#33220a;background:linear-gradient(90deg,var(--gold) var(--opt),#ff9457 var(--opt));transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.bars p+p{background:#fff;color:var(--ink)}
+.bars b{font-weight:600}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:30px 0 30px;max-width:560px}
-.calc label span{display:block;font-size:16px;margin-bottom:2px}
-.calc input{width:100%;font:500 25px/1.2 Unbounded,sans-serif;letter-spacing:-.03em;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;padding:5px 0 8px}
-.calc input:focus{outline:0;border-bottom-color:var(--gold);box-shadow:0 2px 0 var(--gold)}
+.calc label span{display:block;font-size:16px;line-height:1.25;margin-bottom:6px}
+.calc label{display:flex;flex-direction:column;justify-content:flex-end;cursor:text}
+.calc input{width:100%;font:500 24px/1.2 Unbounded,sans-serif;letter-spacing:-.03em;color:inherit;border:2px solid #0c2b3a59;border-radius:14px;padding:12px 44px 13px 16px;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a626d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l.9-3.8L13.6 3.5a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L6.8 16.1 3 17zM12 5.2L14.8 8'/%3E%3C/svg%3E") no-repeat right 14px center/19px}
+.calc input:hover{border-color:#0c2b3a}
+.calc input:focus{outline:0;border-color:#0c2b3a;box-shadow:0 0 0 4px #f6bd2e}
 
 .solid{--ink:#0c2b3a;position:relative;background:var(--cloud);color:#0c2b3a;padding:clamp(40px,7vw,110px) var(--gut) clamp(60px,9vw,140px);margin-top:14svh}
 .wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(34px,6vw,90px);fill:var(--cloud);display:block}
@@ -150,6 +158,21 @@ main{position:relative;z-index:2}
 .fall .past i{background:#d5e6ef;box-shadow:none}.fall .today i{background:var(--gold);box-shadow:inset 0 0 0 2px #b97c0e}
 .fall b{position:absolute;left:50%;bottom:calc(var(--h) + 8px);transform:translateX(-50%);font-weight:600;font-size:16px;white-space:nowrap}
 .fall-ends{display:flex;justify-content:space-between;font-size:16px;margin-top:10px;color:#4a626d}
+/* Круг из 15 дней: те же монеты, что и на дороге */
+.lap{margin-top:clamp(80px,11vw,170px)}
+.lap-in{position:relative;margin-top:clamp(24px,3.4vw,54px)}
+.ring{display:block;width:min(34vw,470px);margin:0 auto;overflow:visible}
+.ring .road{fill:none;stroke:#d5e6ef;stroke-width:10}
+.ring circle{fill:var(--gold);stroke:#b97c0e;stroke-width:2}
+.ring text{font:600 15px Unbounded,sans-serif;letter-spacing:-.04em;fill:#7a4f06;text-anchor:middle}
+.ring .stop text{font-size:20px}
+.lap.run .coin>g{animation:lap 12s ease-in-out infinite;animation-delay:calc(var(--i)*.8s)}
+@keyframes lap{0%,9%,100%{transform:none}4%{transform:scale(1.28)}}
+.lap ol{list-style:none;margin:0;padding:0}
+.lap h3{font:600 clamp(19px,1.6vw,25px)/1.25 Onest,sans-serif;letter-spacing:-.015em;margin:0 0 6px}
+.lap li p{max-width:19em}
+@media (min-width:1001px){.lap-in{padding:0 0 1px}.lap li{position:absolute;width:min(27vw,360px)}
+  .lap li:nth-child(1){left:0;top:0}.lap li:nth-child(2){right:0;top:0}.lap li:nth-child(3){right:0;bottom:2%}.lap li:nth-child(4){left:0;bottom:2%}}
 .more{margin:clamp(80px,11vw,170px) 0}
 .more p{font:500 clamp(23px,3vw,48px)/1.32 Unbounded,sans-serif;letter-spacing:-.035em;max-width:24em;text-wrap:pretty}
 .more img{height:1.7em;width:auto;vertical-align:-.45em;margin:-.3em .05em}.more img:first-child{height:2.3em;vertical-align:-.72em;margin:-.7em -.1em}
@@ -185,18 +208,22 @@ footer a{text-decoration-color:#dcecf466}
 .cookie button{font:600 15px/1 Onest,sans-serif;margin:14px 10px 0 0;padding:12px 16px;border-radius:99px;border:1.5px solid #eaf5fb;background:none;color:inherit;cursor:pointer}
 .cookie [data-consent=yes]{background:#eaf5fb;color:#0c2b3a}
 
-@media (max-width:1000px){.safe ul{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.top nav a:not(.top-get){display:none}}
+@media (max-width:1000px){.ring{width:min(78vw,400px)}
+  .lap ol{margin-top:34px}.lap li{position:relative;padding:0 0 26px 40px}.lap li p{max-width:32em}
+  .lap li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 2px #b97c0e;z-index:1}
+  .lap li:not(:last-child)::after{content:"";position:absolute;left:8px;top:14px;bottom:-12px;width:4px;background:#d5e6ef}
+  .safe ul{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.top nav a:not(.top-get){display:none}}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   .stage{background-image:url(/assets/home/img/poster-tall-2.webp)}
   .say{width:auto;right:var(--gut);top:clamp(74px,11svh,110px)}
-  .say>p{margin-top:.8em;line-height:1.42}
+  .say>p{margin-top:.8em;line-height:1.42}.say>.out{margin-top:1.2em}
   .logo img{width:38px}
   .get{gap:14px 14px;margin-top:20px;flex-wrap:nowrap}.get>p{font-size:13px;line-height:1.36;letter-spacing:-.01em}
   .badge img{height:46px}
   .ch-end .get{flex-wrap:wrap}.qr{display:none}
   .buy{margin-top:18px;gap:18px;flex-wrap:nowrap}.act{padding:17px 20px 18px;font-size:16px}.out span{font-size:15px;margin-top:5px;line-height:1.35}
-  .calc{gap:12px 20px;margin:18px 0 20px}.calc label span{font-size:14px;line-height:1.25}.calc input{font-size:20px;padding:3px 0 5px}
-  .calc label{display:flex;flex-direction:column;justify-content:flex-end}
+  .calc{gap:12px 12px;margin:14px 0 16px}.calc label span{font-size:14px;margin-bottom:5px}.calc input{font-size:19px;padding:9px 34px 10px 12px;border-radius:12px;background-position:right 11px center;background-size:16px}
+  .out small{font-size:15px;margin-bottom:4px}.bars{margin:14px 0 14px}.bars p{font-size:15px;padding:9px 12px 10px;margin-bottom:6px;border-radius:11px}#temp .buy{justify-content:space-between;gap:8px}#temp .out{white-space:nowrap}#temp .act{font-size:15px;padding:15px 13px 16px}
   .tag{font-size:11.5px;line-height:1.25;padding-bottom:20px}.tag>div{padding:6px 9px 7px;border-radius:9px}.tag b{font-size:14px}.tag::after{height:18px}.tag .sum{display:none}
   .ways{margin-top:12px;font-size:15px;line-height:1.32}.ways div{grid-template-columns:7.6em 1fr;gap:12px;padding:7px 0}
   .versus-in{grid-template-columns:1fr;gap:38px}.receipt{max-width:330px;padding:22px 20px 38px}.fall b{font-size:14px}
@@ -266,9 +293,11 @@ footer a{text-decoration-color:#dcecf466}
    "featureList": [
     "Накопления на подушку и цели без стресса",
     "План между получками",
+    "Прогноз к получке: сколько останется или не хватит при таком темпе трат",
     "Пересчет после каждой траты",
     "Ответ, хватит ли на покупку до получки",
     "Цели и подушка безопасности с прогнозными датами",
+    "Загляни в будущее: сколько отложите к выбранной дате и как разойдется каждая получка",
     "Траты из Сбера, Т-Банка, Яндекс Банка, Альфа-Банка и Озон Банка подтягиваются сами",
     "Траты из любого другого банка записываются из пушей и СМС",
     "Внесение трат скриншотом из любого банка",
@@ -366,7 +395,15 @@ footer a{text-decoration-color:#dcecf466}
      "name": "Что будет, если потратить больше плана?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ничего не сломается. Кубыш пересчитает остаток периода и заранее покажет, если какой-то цели не хватает взноса. Решение остается за вами."
+      "text": "Ничего не сломается. Кубыш пересчитает остаток периода и заранее покажет, сколько не хватит до получки при таком темпе и какая сумма в день это исправит. Решение остается за вами."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно узнать, сколько накоплю к нужной дате?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Откройте «Загляни в будущее» и выберите дату: Кубыш покажет, сколько отложите к ней и на какие цели. Там же каждая получка на полгода вперед: сколько придет, сколько уйдет на жизнь и платежи, сколько отложится."
      }
     },
     {
@@ -444,13 +481,28 @@ footer a{text-decoration-color:#dcecf466}
     </div></div>
   </section>
 
+  <section class="ch" id="temp" data-ch="pace">
+    <div class="pin"><div class="say">
+      <h2>Хватит&nbsp;ли до&nbsp;получки, видно заранее</h2>
+      <p>Кубыш сравнивает ваш темп трат с&nbsp;оптимальным и&nbsp;говорит, хватит&nbsp;ли денег, если продолжать так&nbsp;же.</p>
+      <div class="bars">
+        <p id="barFact" style="--w:100%;--opt:72.2%"><span>Вы&nbsp;тратите</span> <b id="barFactSum">2&nbsp;000&nbsp;₽ в&nbsp;день</b></p>
+        <p id="barOpt" style="--w:72.2%;--opt:100%"><span>Оптимально</span> <b id="barOptSum">1&nbsp;444&nbsp;₽ в&nbsp;день</b></p>
+      </div>
+      <div class="buy">
+        <p class="out" role="status"><small id="paceCap">До&nbsp;получки не&nbsp;хватит</small> <b id="paceSum">5&nbsp;000&nbsp;₽</b> <span>при таком темпе</span></p>
+        <button type="button" class="act" id="paceBtn">А&nbsp;если спокойнее?</button>
+      </div>
+    </div></div>
+  </section>
+
   <section class="ch" id="pokupka" data-ch="buy">
     <div class="pin"><div class="say">
       <h2>Кроссовки за&nbsp;4&nbsp;800&nbsp;₽. Хватит до&nbsp;получки?</h2>
-      <p>До&nbsp;получки 8&nbsp;дней, на&nbsp;жизнь осталось 14&nbsp;400&nbsp;₽. Нажмите и&nbsp;посмотрите, как изменятся следующие дни.</p>
+      <p>До&nbsp;получки 8&nbsp;дней, на&nbsp;жизнь осталось 14&nbsp;400&nbsp;₽. Нажмите и&nbsp;посмотрите, каким станет бюджет на&nbsp;день после покупки.</p>
       <div class="buy">
         <button type="button" class="act" id="buy" aria-pressed="false">Купить кроссовки</button>
-        <p class="out" role="status"><b id="perDay">1&nbsp;800&nbsp;₽</b> <span id="perDayNote">в&nbsp;день на&nbsp;8&nbsp;дней</span></p>
+        <p class="out" role="status"><small id="perDayCap">Сейчас в&nbsp;день</small> <b id="perDay">1&nbsp;800&nbsp;₽</b> <span id="perDayNote">14&nbsp;400&nbsp;₽ разделили на&nbsp;8&nbsp;дней</span></p>
       </div>
     </div></div>
   </section>
@@ -461,9 +513,17 @@ footer a{text-decoration-color:#dcecf466}
       <p>Золотое кольцо замкнется, когда сумма будет накоплена. Кубыш считает дату каждой цели и&nbsp;сколько отложить с&nbsp;этой получки.</p>
     </div>
     <div class="tags">
-      <div class="tag" data-tag="g0"><div><b>Подушка 62%</b><span class="sum">186&nbsp;000 из&nbsp;300&nbsp;000&nbsp;₽</span><span>к&nbsp;марту 2027</span></div></div>
-      <div class="tag" data-tag="g1"><div><b>iPhone 64%</b><span class="sum">96&nbsp;000 из&nbsp;150&nbsp;000&nbsp;₽</span><span>к&nbsp;маю 2027</span></div></div>
-      <div class="tag" data-tag="g2"><div><b>Япония 41%</b><span class="sum">142&nbsp;000 из&nbsp;350&nbsp;000&nbsp;₽</span><span>к&nbsp;октябрю 2027</span></div></div>
+      <div class="tag" data-tag="g0"><div><b>Подушка 62%</b><span class="sum">186&nbsp;000 из&nbsp;300&nbsp;000&nbsp;₽</span><span>почти 2&nbsp;месяца</span></div></div>
+      <div class="tag" data-tag="g1"><div><b>iPhone 64%</b><span class="sum">96&nbsp;000 из&nbsp;150&nbsp;000&nbsp;₽</span><span>к&nbsp;июню 2027</span></div></div>
+      <div class="tag" data-tag="g2"><div><b>Япония 41%</b><span class="sum">142&nbsp;000 из&nbsp;350&nbsp;000&nbsp;₽</span><span>к&nbsp;январю 2028</span></div></div>
+    </div></div>
+  </section>
+
+  <section class="ch" id="budushee" data-ch="future">
+    <div class="pin"><div class="say">
+      <h2>Загляните в&nbsp;будущее</h2>
+      <p>Выберите дату, и&nbsp;Кубыш покажет, сколько отложите к&nbsp;ней. Ближайшая получка уже разложена: сколько на&nbsp;жизнь, сколько в&nbsp;цели.</p>
+      <p class="out"><small>К&nbsp;16&nbsp;августа отложите</small> <b>144&nbsp;000&nbsp;₽</b> <span>54&nbsp;000 на&nbsp;iPhone и&nbsp;90&nbsp;000 на&nbsp;Японию, по&nbsp;12&nbsp;000 с&nbsp;каждой получки</span></p>
     </div></div>
   </section>
 
@@ -482,13 +542,14 @@ footer a{text-decoration-color:#dcecf466}
   <section class="ch" id="raschet" data-ch="calc">
     <div class="pin"><div class="say">
       <h2>Посчитайте свой день</h2>
+      <p>Здесь числа для примера. Нажмите на&nbsp;любое и&nbsp;впишите свое.</p>
       <form class="calc" id="calc" novalidate>
-        <label><span>Получка</span><input inputmode="numeric" name="pay" value="60 000" autocomplete="off"></label>
-        <label><span>Аренда, кредиты, связь</span><input inputmode="numeric" name="must" value="21 000" autocomplete="off"></label>
-        <label><span>Отложить на&nbsp;цели</span><input inputmode="numeric" name="goal" value="12 000" autocomplete="off"></label>
-        <label><span>Дней до&nbsp;следующей</span><input inputmode="numeric" name="days" value="15" autocomplete="off"></label>
+        <label><span>Получка, ₽</span><input inputmode="numeric" name="pay" value="60 000" autocomplete="off"></label>
+        <label><span>Аренда, кредиты, связь,&nbsp;₽</span><input inputmode="numeric" name="must" value="21 000" autocomplete="off"></label>
+        <label><span>Отложить на&nbsp;цели, ₽</span><input inputmode="numeric" name="goal" value="12 000" autocomplete="off"></label>
+        <label><span>Дней до&nbsp;следующей получки</span><input inputmode="numeric" name="days" value="15" autocomplete="off"></label>
       </form>
-      <p class="out" role="status"><b id="mine">1&nbsp;800&nbsp;₽</b> <span id="mineNote">оптимально в&nbsp;день, чтобы хватило до&nbsp;получки</span></p>
+      <p class="out" role="status"><small id="mineCap">Оптимально в&nbsp;день</small> <b id="mine">1&nbsp;800&nbsp;₽</b> <span id="mineNote">чтобы хватило до&nbsp;получки</span></p>
     </div></div>
   </section>
 
@@ -508,6 +569,18 @@ footer a{text-decoration-color:#dcecf466}
           <ol class="fall" role="img" aria-label="Остаток на жизнь по дням: с 27 000 рублей в день получки до нуля к следующей получке. Сегодня восьмой день, осталось 14 400 рублей"><li class="past" style="--h:100.0%"><i></i></li><li class="past" style="--h:93.3%"><i></i></li><li class="past" style="--h:86.7%"><i></i></li><li class="past" style="--h:80.0%"><i></i></li><li class="past" style="--h:73.3%"><i></i></li><li class="past" style="--h:66.7%"><i></i></li><li class="past" style="--h:60.0%"><i></i></li><li class="today" style="--h:53.3%"><i></i><b>сегодня</b></li><li class="next" style="--h:46.7%"><i></i></li><li class="next" style="--h:40.0%"><i></i></li><li class="next" style="--h:33.3%"><i></i></li><li class="next" style="--h:26.7%"><i></i></li><li class="next" style="--h:20.0%"><i></i></li><li class="next" style="--h:13.3%"><i></i></li><li class="next" style="--h:6.7%"><i></i></li></ol>
           <p class="fall-ends"><span>получка</span><span>следующая получка</span></p>
         </figure>
+      </div>
+    </section>
+    <section class="lap" id="cikl" aria-labelledby="lap-h">
+      <h2 id="lap-h">Как проходят две недели с&nbsp;Кубышем</h2>
+      <div class="lap-in">
+        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle class="road" cx="200" cy="200" r="160"/><g class="coin stop" style="--i:0" transform="translate(86.9 86.9)"><g><circle r="25"/><text dy=".36em">1</text></g></g><g class="coin" style="--i:1" transform="translate(142.7 50.6)"><g><circle r="17"/><text dy=".36em">2</text></g></g><g class="coin" style="--i:2" transform="translate(208.4 40.2)"><g><circle r="17"/><text dy=".36em">3</text></g></g><g class="coin" style="--i:3" transform="translate(272.6 57.4)"><g><circle r="17"/><text dy=".36em">4</text></g></g><g class="coin" style="--i:4" transform="translate(324.3 99.3)"><g><circle r="17"/><text dy=".36em">5</text></g></g><g class="coin" style="--i:5" transform="translate(354.5 158.6)"><g><circle r="17"/><text dy=".36em">6</text></g></g><g class="coin" style="--i:6" transform="translate(358.0 225.0)"><g><circle r="17"/><text dy=".36em">7</text></g></g><g class="coin" style="--i:7" transform="translate(334.2 287.1)"><g><circle r="17"/><text dy=".36em">8</text></g></g><g class="coin stop" style="--i:8" transform="translate(287.1 334.2)"><g><circle r="25"/><text dy=".36em">9</text></g></g><g class="coin" style="--i:9" transform="translate(225.0 358.0)"><g><circle r="17"/><text dy=".36em">10</text></g></g><g class="coin" style="--i:10" transform="translate(158.6 354.5)"><g><circle r="17"/><text dy=".36em">11</text></g></g><g class="coin" style="--i:11" transform="translate(99.3 324.3)"><g><circle r="17"/><text dy=".36em">12</text></g></g><g class="coin" style="--i:12" transform="translate(57.4 272.6)"><g><circle r="17"/><text dy=".36em">13</text></g></g><g class="coin" style="--i:13" transform="translate(40.2 208.4)"><g><circle r="17"/><text dy=".36em">14</text></g></g><g class="coin stop" style="--i:14" transform="translate(50.6 142.7)"><g><circle r="25"/><text dy=".36em">15</text></g></g><image href="/assets/home/img/k-lean.webp" x="98" y="118" width="204" height="164" preserveAspectRatio="xMidYMid meet"/></svg>
+        <ol>
+          <li><h3>День получки</h3><p>Кубыш готовит план и&nbsp;напоминает про мелкие покупки, которые вы&nbsp;добавили. Подсказывает, сколько отложить, и&nbsp;показывает новую дату каждой цели.</p></li>
+          <li><h3>Каждый день</h3><p>Пересчитывает, сколько оптимально потратить сегодня. Если темп выше плана, предупреждает заранее.</p></li>
+          <li><h3>Пятница в&nbsp;середине</h3><p>Показывает, как прошла неделя, и&nbsp;подсказывает бюджет на&nbsp;выходные.</p></li>
+          <li><h3>Снова получка</h3><p>Итоги двух недель: куда ушли деньги и&nbsp;сколько удалось сэкономить. И&nbsp;сразу новый план.</p></li>
+        </ol>
       </div>
     </section>
     <section class="more" aria-label="Что еще умеет Кубыш">
@@ -533,7 +606,8 @@ footer a{text-decoration-color:#dcecf466}
         <details><summary>Обязательно подключать банк?</summary><p>Нет. Траты можно вносить скриншотом из&nbsp;любого банка, через пуши и&nbsp;СМС от&nbsp;банков или вручную. Подключение Сбера, Т-Банка, Яндекс Банка, Альфа-Банка и&nbsp;Озон Банка просто избавляет от&nbsp;ручного ввода.</p></details>
         <details><summary>Какие банки поддерживает Кубыш?</summary><p>Напрямую подключаются Сбер, Т-Банк, Яндекс Банк, Альфа-Банк и&nbsp;Озон Банк. Остальные банки работают через пуши и&nbsp;СМС о&nbsp;покупках.</p></details>
         <details><summary>Как траты записываются из&nbsp;пушей и&nbsp;СМС?</summary><p>Через «Команды», они уже есть на&nbsp;каждом iPhone. Один раз настраиваете автоматизацию, Кубыш показывает каждый шаг. Дальше банк присылает сообщение о&nbsp;покупке, iPhone передает его Кубышу, и&nbsp;трата с&nbsp;суммой и&nbsp;магазином ждет вашего подтверждения. Для пушей нужна iOS&nbsp;27, СМС работают и&nbsp;на&nbsp;более ранних. <a href="/uchet-rashodov-iz-sms-i-pushey/">Инструкция по&nbsp;шагам</a></p></details>
-        <details><summary>Что будет, если потратить больше плана?</summary><p>Ничего не&nbsp;сломается. Кубыш пересчитает остаток периода и&nbsp;заранее покажет, если какой-то цели не&nbsp;хватает взноса. Решение остается за&nbsp;вами.</p></details>
+        <details><summary>Что будет, если потратить больше плана?</summary><p>Ничего не&nbsp;сломается. Кубыш пересчитает остаток периода и&nbsp;заранее покажет, сколько не&nbsp;хватит до&nbsp;получки при таком темпе и&nbsp;какая сумма в&nbsp;день это исправит. Решение остается за&nbsp;вами.</p></details>
+        <details><summary>Можно узнать, сколько накоплю к&nbsp;нужной дате?</summary><p>Да. Откройте «Загляни в будущее» и&nbsp;выберите дату: Кубыш покажет, сколько отложите к&nbsp;ней и&nbsp;на&nbsp;какие цели. Там же каждая получка на&nbsp;полгода вперед: сколько придет, сколько уйдет на&nbsp;жизнь и&nbsp;платежи, сколько отложится.</p></details>
         <details><summary>Подойдет, если доход нерегулярный?</summary><p>Честно: хуже, чем при зарплате. План строится от&nbsp;даты и&nbsp;суммы следующей получки. Аванс, премии и&nbsp;разовые поступления при зарплате Кубыш учитывает.</p></details>
         <details><summary>Что происходит с&nbsp;моими данными?</summary><p>План и записи хранятся на телефоне. На сервер в России уходят суммы, категории и даты, без названий магазинов и заметок. Если вы подключили банк, его операции хранятся там в зашифрованном виде. Кубыш их только читает: деньги не переводит, пароль от банка не хранит, а отключить банк можно в любой момент. Тексты СМС и картинки скриншотов остаются на телефоне. Если строку на скриншоте не удалось разобрать, на сервер уходит только ее текст. Подробнее в <a href="/privacy/">политике конфиденциальности</a>.</p></details>
         <details><summary>А&nbsp;для Android?</summary><p>Пока Кубыш есть только для iPhone. Если ждете Android, <a href="https://t.me/kubyshka_user" data-pos="android" target="_blank" rel="noopener">напишите нам в&nbsp;телеграм-канале</a>: так мы&nbsp;поймем, сколько вас.</p></details>
@@ -603,6 +677,6 @@ footer a{text-decoration-color:#dcecf466}
   <p>Мы&nbsp;используем cookie, в&nbsp;том числе для статистики. <a href="/privacy/">Подробнее</a></p>
   <button type="button" data-consent="no">Только необходимые</button><button type="button" data-consent="yes">Принять</button>
 </div>
-<script type="module" src="/assets/home/app.js?v=20261228c"></script>
+<script type="module" src="/assets/home/app.js?v=20261229b"></script>
 </body>
 </html>
