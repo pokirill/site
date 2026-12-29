@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 LANDING = ROOT / "landing"
 # Спецстраница App Store «Лендинг» (ppid): переходы с сайта видны отдельно в App Store Connect
 APP_STORE = "https://apps.apple.com/ru/app/id6778792103?ppid=ad248954-9df5-4e1e-9f9e-236a70021ad9"
-MAIN_MODIFIED_DATE = "2026-12-28"
+MAIN_MODIFIED_DATE = "2026-12-29"
 PUBLISHED_DATE = "2026-09-15"
 MODIFIED_DATE = "2026-09-18"
-HUB_MODIFIED_DATE = "2026-12-28"
+HUB_MODIFIED_DATE = "2026-12-29"
 SITE_NAME = "Кубыш"
 SITE_URL = "https://kubysh.com/"
 SOCIAL_IMAGE = "https://kubysh.com/og-cover.jpg"
@@ -1157,6 +1157,10 @@ CALC_HUB_JANUARY = (
     '<a class="card" href="/treker-nakopleniy/"><strong>Трекер на А4</strong><span>Соберите свой лист и распечатайте →</span></a>')
 
 
+# Страницы без генератора: дата последней содержательной правки для карты сайта
+HAND_EDITED = {"skolko-mozhno-tratit": "2026-12-29", "alternativa-dzen-mani": "2026-12-29"}
+
+
 def apply_january(landing: Path) -> None:
     """Правки поверх готовых страниц: баннер App Store везде, хаб калькуляторов, llms.txt."""
     for path in landing.glob("*/index.html"):
@@ -1178,7 +1182,10 @@ def apply_january(landing: Path) -> None:
             path.write_text(new, encoding="utf-8")
     # В обоих хабах появились карточки новых страниц
     sitemap_path = landing / "sitemap.xml"
-    sitemap_path.write_text(re.sub(r"(/(?:lichnye-finansy|kalkulyatory)/</loc><lastmod>)[^<]+", rf"\g<1>{HUB_MODIFIED_DATE}", sitemap_path.read_text(encoding="utf-8")), encoding="utf-8")
+    rows = re.sub(r"(/(?:lichnye-finansy|kalkulyatory)/</loc><lastmod>)[^<]+", rf"\g<1>{HUB_MODIFIED_DATE}", sitemap_path.read_text(encoding="utf-8"))
+    for slug, date in HAND_EDITED.items():
+        rows = re.sub(rf"(/{slug}/</loc><lastmod>)[^<]+", rf"\g<1>{date}", rows)
+    sitemap_path.write_text(rows, encoding="utf-8")
     llms_path = landing / "llms.txt"
     text = llms_path.read_text(encoding="utf-8")
     text = text.replace("## Цитирование", LLMS_AUTORECORD.lstrip("\n") + LLMS_BLOCK + "\n## Цитирование", 1)

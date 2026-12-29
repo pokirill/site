@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from seo_pages_202701 import APP_PAYDAY, table
 
-DATE = "2026-12-28"
+DATE = "2026-12-29"
 SMS_SLUG = "uchet-rashodov-iz-sms-i-pushey"
 AUTO_SLUG = "avtomaticheskiy-uchet-rashodov"
 
@@ -133,7 +133,7 @@ AUTO_SLUG: {
 }
 
 for _cfg in AUTORECORD_PAGES.values():
-    _cfg.setdefault("published", DATE)
+    _cfg.setdefault("published", "2026-12-28")
     _cfg["modified"] = DATE
 
 LLMS_AUTORECORD = "\n## Автоматическая запись трат\n" + "".join(
